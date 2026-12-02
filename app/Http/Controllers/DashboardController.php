@@ -59,6 +59,7 @@ class DashboardController extends Controller
 
         // Compute storage breakdown by type
         $storageBreakdown = $user->files()
+            ->toBase()
             ->selectRaw('type, COUNT(*) as count, COALESCE(SUM(size), 0) as total_bytes')
             ->groupBy('type')
             ->get()
