@@ -152,11 +152,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/', [SubscriptionController::class, 'index'])->name('index');
         Route::get('/checkout', [SubscriptionController::class, 'showCheckout'])->name('checkout.show');
         Route::post('/checkout', [SubscriptionController::class, 'checkout'])->name('checkout');
-        Route::get('/callback/{gateway?}', [SubscriptionController::class, 'handleCallback'])->name('callback');
+        Route::get('/callback/{gateway?}', [SubscriptionController::class, 'handleCallback'])->withoutMiddleware([
+            'auth', 'verified'
+        ])->name('callback');
         Route::post('/verify/{reference}', [SubscriptionController::class, 'verifyTransaction'])->name('verify');
         Route::post('/cancel', [SubscriptionController::class, 'cancel'])->name('cancel');
     });
-
     Route::prefix('users')->name('users.')->group(function () {
         Route::get('/search', [UserController::class, 'search'])->name('search');
     });
